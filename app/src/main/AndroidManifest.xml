@@ -1,0 +1,160 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools">
+
+    <!-- ================================================= -->
+    <!--                     PERMISSIONS                    -->
+    <!-- ================================================= -->
+
+    <!-- Location -->
+    <uses-permission android:name="android.permission.ACCESS_FINE_LOCATION"/>
+    <uses-permission android:name="android.permission.ACCESS_COARSE_LOCATION"/>
+
+    <!-- Android 10+ background location -->
+    <uses-permission
+        android:name="android.permission.ACCESS_BACKGROUND_LOCATION"
+        tools:targetApi="29"/>
+
+    <!-- SMS -->
+    <uses-permission android:name="android.permission.SEND_SMS"/>
+    <uses-permission android:name="android.permission.READ_PHONE_STATE"/>
+
+    <!-- Calling -->
+    <uses-permission android:name="android.permission.CALL_PHONE"/>
+
+    <!-- Notifications Android 13+ -->
+    <uses-permission
+        android:name="android.permission.POST_NOTIFICATIONS"
+        tools:targetApi="33"/>
+
+    <!-- Alarm + vibration -->
+    <uses-permission android:name="android.permission.VIBRATE"/>
+    <uses-permission android:name="android.permission.WAKE_LOCK"/>
+    <uses-permission android:name="android.permission.USE_FULL_SCREEN_INTENT"/>
+    <uses-permission android:name="android.permission.SCHEDULE_EXACT_ALARM"/>
+
+    <!-- Foreground service -->
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE"/>
+
+    <!-- Android 14+ -->
+    <uses-permission
+        android:name="android.permission.FOREGROUND_SERVICE_LOCATION"
+        tools:targetApi="34"/>
+
+    <uses-permission
+        android:name="android.permission.FOREGROUND_SERVICE_DATA_SYNC"
+        tools:targetApi="34"/>
+
+    <!-- Internet -->
+    <uses-permission android:name="android.permission.INTERNET"/>
+
+    <!-- Restart after reboot -->
+    <uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED"/>
+
+    <!-- ================================================= -->
+    <!--                      FEATURES                      -->
+    <!-- ================================================= -->
+
+    <uses-feature
+        android:name="android.hardware.telephony"
+        android:required="false"/>
+
+    <uses-feature
+        android:name="android.hardware.sensor.accelerometer"
+        android:required="true"/>
+
+    <!-- ================================================= -->
+    <!--                    APPLICATION                     -->
+    <!-- ================================================= -->
+
+    <application
+        android:allowBackup="true"
+        android:icon="@mipmap/ic_launcher"
+        android:label="@string/app_name"
+        android:supportsRtl="true"
+        android:theme="@style/Theme.SmartAccidentDetection">
+
+        <!-- ================================================= -->
+        <!--                    MAIN ACTIVITY                   -->
+        <!-- ================================================= -->
+
+        <activity
+            android:name=".MainActivity"
+            android:exported="true">
+
+            <intent-filter>
+
+                <action android:name="android.intent.action.MAIN"/>
+
+                <category android:name="android.intent.category.LAUNCHER"/>
+
+            </intent-filter>
+
+        </activity>
+
+        <!-- ================================================= -->
+        <!--                   OTHER ACTIVITIES                 -->
+        <!-- ================================================= -->
+
+        <activity
+            android:name=".EmergencyContactsActivity"
+            android:exported="false"/>
+
+        <activity
+            android:name=".ContactInputActivity"
+            android:exported="false"/>
+
+        <activity
+            android:name=".SettingsActivity"
+            android:exported="false"/>
+
+        <!-- ================================================= -->
+        <!--                 🚨 ALARM ACTIVITY                  -->
+        <!-- ================================================= -->
+
+        <activity
+            android:name=".AlarmActivity"
+            android:exported="false"
+
+            android:excludeFromRecents="true"
+
+            android:launchMode="singleTask"
+
+            android:screenOrientation="portrait"
+
+            android:showWhenLocked="true"
+
+            android:turnScreenOn="true"
+
+            android:theme="@style/Theme.AppCompat.NoActionBar"/>
+
+        <!-- ================================================= -->
+        <!--              🚗 MONITORING SERVICE                 -->
+        <!-- ================================================= -->
+
+        <service
+            android:name=".MonitoringService"
+            android:enabled="true"
+            android:exported="false"
+            android:foregroundServiceType="location|dataSync" />
+
+        <!-- ================================================= -->
+        <!--                 🔄 BOOT RECEIVER                   -->
+        <!-- ================================================= -->
+
+        <receiver
+            android:name=".BootReceiver"
+            android:enabled="true"
+            android:exported="true">
+
+            <intent-filter>
+
+                <action android:name="android.intent.action.BOOT_COMPLETED"/>
+
+            </intent-filter>
+
+        </receiver>
+
+    </application>
+
+</manifest>

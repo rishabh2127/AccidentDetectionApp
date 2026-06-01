@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "673075181411",
+    "project_id": "smartaccidentdetectionapp1",
+    "storage_bucket": "smartaccidentdetectionapp1.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:673075181411:android:b50411ebeb4f793356c556",
+        "android_client_info": {
+          "package_name": "com.majorproject.smartaccidentdetection"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyClUCj7WgBy0UpTLHCHlC3Ub7aSHX_M8aM"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
